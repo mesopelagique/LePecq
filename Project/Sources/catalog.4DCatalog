@@ -2,6 +2,64 @@
 <!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
 <base name="LePecq" uuid="D66C9476676D4A40842614E2AA8BCA66" collation_locale="fr">
 	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Doc" uuid="39976DE7DCAD4DEA81B11C3E4456857F" id="1">
+		<field name="ID" uuid="44C38304A26B4BE7826316C4F286D3F2" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="title" uuid="5691CEB4B716410584E782779DBEC613" type="10" limiting_length="255" id="2"/>
+		<field name="vector" uuid="99A580012EDD4E5D9E54E42D0BB00486" type="21" blob_switch_size="2147483647" id="3">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<field name="uri" uuid="92451CDDEA544B238FC623D00F741E75" type="10" limiting_length="255" id="4"/>
+		<field name="lang" uuid="E10837CF2D414A20820FF8EE572A9B7A" type="10" limiting_length="4" id="5"/>
+		<field name="version" uuid="2A2F2FE0E2864939B3E89FFD75998A29" type="10" limiting_length="16" id="6"/>
+		<field name="kind" uuid="00BFDE8026B84B7F851BFC58B3E2B6D5" type="10" limiting_length="32" id="7"/>
+		<field name="body" uuid="F57510CB731443FB945697325421F423" type="10" id="8"/>
+		<field name="summary" uuid="6539A6D8BFB94FB3953418790BF17D1E" type="10" id="9"/>
+		<field name="sourceFile" uuid="E00E249C43DC459E99A628B6E745C545" type="10" limiting_length="255" id="10"/>
+		<field name="contentHash" uuid="CFD9DDD33D6F4C3BB279D893C62F67A6" type="10" limiting_length="64" id="11"/>
+		<field name="vector_dirty" uuid="E7B9759A40A14FAE805D82D1DA96025B" type="1" id="12"/>
+		<field name="sectionIndex" uuid="78939A4AFE614733BB872C160D8C0230" type="4" id="13"/>
+		<primary_key field_name="ID" field_uuid="44C38304A26B4BE7826316C4F286D3F2"/>
+	</table>
+	<index kind="regular" name="lang_Doc" uuid="0B4A3EB5482F4B89AE9F474BBAC39AC5" type="7">
+		<field_ref uuid="E10837CF2D414A20820FF8EE572A9B7A" name="lang">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="239333F5BA7F4C99BD8329E2C3F311FE" type="7">
+		<field_ref uuid="44C38304A26B4BE7826316C4F286D3F2" name="ID">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="uri_Doc" uuid="83070E4BE2824971A94479A95EE68993" type="7">
+		<field_ref uuid="92451CDDEA544B238FC623D00F741E75" name="uri">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="kind_Doc" uuid="9F1AB67BB3054A4DA6FC46C4D2CA692F" type="7">
+		<field_ref uuid="00BFDE8026B84B7F851BFC58B3E2B6D5" name="kind">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="contentHash_Doc" uuid="BD03BEEC090B4E5F9DA73AE3725A6F79" type="7">
+		<field_ref uuid="CFD9DDD33D6F4C3BB279D893C62F67A6" name="contentHash">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="vector_dirty_Doc" uuid="D0C61C5228744B25BBDA7534CBC79D6E" type="7">
+		<field_ref uuid="E7B9759A40A14FAE805D82D1DA96025B" name="vector_dirty">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="version_Doc" uuid="DFC49ABB6CFE4EA7B76DFE6EDD73CAC7" type="7">
+		<field_ref uuid="2A2F2FE0E2864939B3E89FFD75998A29" name="version">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="sectionIndex_Doc" uuid="EDED021A2C394EB9AB957F096D150EF8" type="7">
+		<field_ref uuid="78939A4AFE614733BB872C160D8C0230" name="sectionIndex">
+			<table_ref uuid="39976DE7DCAD4DEA81B11C3E4456857F" name="Doc"/>
+		</field_ref>
+	</index>
 	<base_extra>
 		<journal_file journal_file_enabled="true"/>
 	</base_extra>

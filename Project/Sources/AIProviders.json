@@ -1,0 +1,13 @@
+{
+	"providers": {
+		"Provider": {
+			"baseURL": "http://localhost:8080"
+		}
+	},
+	"models": {
+		"embed": {
+			"provider": "Provider",
+			"model": "hash-ngram-512"
+		}
+	}
+}
